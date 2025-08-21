@@ -1,0 +1,13 @@
+data_settings:
+  input_path: "data/input/"
+  output_path: "data/output/"
+  chunk_size: 10000
+
+validation_settings:
+  lazy_validation: true
+  stop_on_first_error: false
+
+reporting_settings:
+  generate_html: true
+  generate_charts: true
+  export_failed_skus: true
