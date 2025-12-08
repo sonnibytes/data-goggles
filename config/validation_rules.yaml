@@ -1,0 +1,95 @@
+# Business Logic Configuration
+
+# Base Product Validation Rules
+base_product:
+  item_id:
+    min_length: 1
+    required: true
+  
+  ehs_reviewed:
+    allowed_values: ["Yes", "No"]
+    required: false
+  
+  wc_part:
+    min_length: 1
+    required: true
+  
+  hazmat_flag:
+    allowed_values: ["Y", "N"]
+    required: false
+  
+# Physical Properties
+physical_validation:
+  physical_state:
+    allowed_values: ["LIQUID", "SOLID", "AEROSOL", "SEMI-SOLID", "LITHIUM-ION BATTERY"]
+    required_when: "Chemical_Hazmat == 'Y'"
+  
+  uom:
+    allowed_values: ["FL OZ", "GAL", "LB", "OZ", "QT", "WATT-HOURS"]
+    required_when: "Chemical_Hazmat == 'Y'"
+  
+  qty_uom:
+    min_value: 0
+    required_when: "Chemical_Hazmat == 'Y'"
+  
+# Safety Data Sheet (SDS) Rules
+
+
+
+
+
+# VOC Rules
+voc_validation:
+  voc_relevance:
+    allowed_values: ["Yes", "No"]
+    required_when: "Chemical_Hazmat == 'Y'"
+
+  voc_content:
+    min_value: 0
+    required_when: "VOC_relevant == 'Yes'"
+  
+  voc_restricted:
+    allowed_values: ["Yes", "No"]
+    required_when: "VOC_relevant == 'Yes'"
+  
+
+  # Business Logic Rules
+  physical_state_voc_rules:
+    description: "Liquid, semi-solid, aerosol products must have VOC considerations"
+    conditions:
+    - field: "physical_state"
+      operator: "in"
+      values: ["LIQUID", "AEROSOL", "SEMI-SOLID"]
+    requirements:
+    - field: "VOC_relevant"
+      must_equal: "Yes"
+    - field: "VOC_restrictions"
+      must_not_be_null: true
+  
+  voc_content_populated:
+    description: "VOC relevant products must specify content in percentage or g/L"
+    conditions:
+    - field: "VOC_relevant"
+      operator: "equals"
+      value: "Yes"
+    requirements:
+    - field: "VOC_content"
+      must_not_be_null: true
+      min_value: 0
+
+
+
+# Fire Code & Safety Rules
+fire_code:
+  fire_code_class:
+    allowed_values: ["FLIA", "FLIB", "FLIC", "CLIIA", "CLIIB", "NRH"]
+    required_when: "Chemical_Hazmat == 'Y'"
+
+# Transport & Hazmat Rules
+
+
+# Cross-Category Business Rules
+
+
+
+# Validation Severity Levels
